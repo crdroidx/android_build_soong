@@ -161,7 +161,10 @@ def generate_common_build_props(args):
   print(f"ro.product.{partition}.device={config['DeviceName']}")
   print(f"ro.product.{partition}.manufacturer={config['ProductManufacturer']}")
   print(f"ro.product.{partition}.model={config['ProductModel']}")
-  print(f"ro.product.{partition}.name={config['DeviceName']}")
+  if partition == "system":
+    print(f"ro.product.{partition}.name={config['SystemName']}")
+  else:
+    print(f"ro.product.{partition}.name={config['DeviceName']}")
 
   if partition != "system":
     if config["ProductModelForAttestation"]:
