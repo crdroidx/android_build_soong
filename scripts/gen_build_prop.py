@@ -121,7 +121,7 @@ def parse_args():
   config["LineageDesc"] = config["BuildDesc"]
   config["LineageDevice"] = config["DeviceName"]
 
-  if config["BuildNumber"].startswith("eng."):
+  if config["BuildNumber"].split(".")[0] == "eng":
     config["BuildNumber"] = config["DateUtc"]
 
   override_config(config)
